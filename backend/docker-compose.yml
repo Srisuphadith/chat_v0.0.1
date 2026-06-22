@@ -1,0 +1,43 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: chat-mysql-dev
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: testuser
+      MYSQL_PASSWORD: testpass
+    volumes:
+      - mysql_data:/var/lib/ysql
+      - ./init:/docker-entrypoint-initdb.d
+  api:
+    build: .
+    container_name: chat-fastapi-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mysql
+    volumes:
+      - .:/app
+    environment:
+      DATABASE_URL: mysql+pymysql://testuser:testpass@mysql:3306/testdb
+      SECRET_KEY : skejfnjfesofjijosgvijsfoi
+      ALGORITHM : HS256
+      ALLOW_ORIGIN_URL: http://localhost:5173
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: chat-phpmyadmin
+    environment:
+      PMA_HOST: mysql # ระบุ host ที่จะให้ phpmyadmin ไปจัดการ ซึ่งสามารถใส่เป็นชื่อ container name (db) ได้เลย
+      PMA_PORT: 3306 # ระบุ port ของ Database
+      PMA_USER: testuser # ระบุ user ของ Database
+      PMA_PASSWORD: testpass # ระบุ password ของ Database
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+volumes:
+  mysql_data:

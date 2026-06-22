@@ -1,0 +1,9 @@
+fastapi[standard]
+pwdlib[argon2]
+python-jose[cryptography]
+sqlalchemy
+pymysql
+pydantic
+slowapi
+httpx2
+pytest
