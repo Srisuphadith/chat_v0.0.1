@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Optional
 
-from sqlalchemy import BigInteger, String, Text, TIMESTAMP
+from sqlalchemy import BigInteger, String, Text, TIMESTAMP,text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -48,6 +48,7 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP,
         nullable=False,
+        server_default=text("CURRENT_TIMESTAMP")
     )
 
     updated_at: Mapped[Optional[datetime]] = mapped_column(
