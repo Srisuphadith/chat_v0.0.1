@@ -73,6 +73,6 @@ def logout_user(response: Response, user_data: jwt_response = Depends(get_curren
     return {"message": "logout successfully"}
 
 
-@router.get("/me")
+@router.get("/me",response_model= jwt_response)
 def me_user(user_data: jwt_response = Depends(get_current_user)):
     return user_data

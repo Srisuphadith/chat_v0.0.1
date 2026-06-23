@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from slowapi.middleware import SlowAPIMiddleware
 from slowapi.errors import RateLimitExceeded
 from slowapi import _rate_limit_exceeded_handler
-from .routers import auth
+from .routers import auth,relation
 from .utils.limiter import limiter
 
 import os
@@ -26,7 +26,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth.router)
-# app.include_router(profile.router)
+app.include_router(relation.router)
 # app.include_router(project.router)
 # app.include_router(task.router)
 # app.include_router(sub_task.router)

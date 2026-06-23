@@ -7,6 +7,7 @@ from sqlalchemy import (
     ForeignKey,
     String,
     TIMESTAMP,
+    text,
 )
 from sqlalchemy.orm import (
     Mapped,
@@ -27,7 +28,8 @@ class Room(Base):
     )
 
     name: Mapped[Optional[str]] = mapped_column(
-        String(100)
+        String(100),
+        unique=True
     )
 
     type: Mapped[str] = mapped_column(
@@ -42,6 +44,7 @@ class Room(Base):
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP,
         nullable=False,
+        server_default=text("CURRENT_TIMESTAMP"),
     )
 
     updated_at: Mapped[Optional[datetime]] = mapped_column(

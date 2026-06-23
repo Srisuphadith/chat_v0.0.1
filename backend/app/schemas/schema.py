@@ -35,3 +35,7 @@ class jwt_response(BaseModel):
     id:int
     username:str
     model_config = ConfigDict(from_attributes=True)
+
+class search_response(BaseModel):
+    id: int
+    username:str

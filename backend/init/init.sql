@@ -15,7 +15,7 @@ CREATE TABLE users (
 
 CREATE TABLE rooms (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100),
+    name VARCHAR(100) UNIQUE,
     type ENUM('private', 'group') NOT NULL,
 
     last_message_id BIGINT NULL,

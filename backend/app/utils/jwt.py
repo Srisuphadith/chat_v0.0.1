@@ -1,13 +1,15 @@
+from fastapi import Depends, HTTPException,Request,status
+from datetime import datetime, timedelta, UTC
 from jose import jwt, JWTError
 import os
-from datetime import datetime, timedelta, UTC
-from ..db.session import get_db
-SECRET_KEY = os.getenv("SECRET_KEY")
-ALGORITHM = os.getenv("ALGORITHM")
-from fastapi import Depends, HTTPException,Request,status
+
 from sqlalchemy.orm import Session
+from ..db.session import get_db
 from ..models.user import User
 from ..schemas.schema import jwt_response
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+ALGORITHM = os.getenv("ALGORITHM")
 def create_access_token(data: dict, expires_delta: timedelta | None = None):
     to_encode = data.copy()
 
@@ -24,7 +26,6 @@ def get_current_user(request: Request, db: Session = Depends(get_db)):
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
         user_id = payload.get("sub")
-        # print(user_id)
         if user_id is None:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
         user = (db.query(User)

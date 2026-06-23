@@ -4,6 +4,7 @@ from typing import Optional
 from sqlalchemy import (
     ForeignKey,
     TIMESTAMP,
+    text,
 )
 from sqlalchemy.orm import (
     Mapped,
@@ -30,6 +31,7 @@ class ConversationParticipant(Base):
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP,
         nullable=False,
+        server_default=text("CURRENT_TIMESTAMP"),
     )
 
     updated_at: Mapped[Optional[datetime]] = mapped_column(
