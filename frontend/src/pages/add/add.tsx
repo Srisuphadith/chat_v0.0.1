@@ -2,7 +2,19 @@ import { Card, Input, Label, Separator } from "@heroui/react";
 import NavBar from "../../conponents/nav";
 import "./add.css"
 import "../../globalCss/page.css"
+import { useNavigate, Navigate } from "react-router-dom";
+import { useUserContext } from "../../context/userContext";
+import { useEffect } from "react";
+
 const Add = () => {
+
+    const { isLogin, loading } = useUserContext();
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    if (!isLogin) {
+        return <Navigate to="/login" replace />;
+    }
     return (
         <div className="outer_container bg-mist-300">
             <div className="content_container bg-blue-100">
@@ -22,7 +34,7 @@ const Add = () => {
                     </Card.Header>
                 </Card>
             </div>
-            <NavBar/>
+            <NavBar />
         </div>
     )
 }

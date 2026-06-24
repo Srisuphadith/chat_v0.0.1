@@ -1,9 +1,19 @@
-import { Button, Card} from "@heroui/react";
+import { Button, Card } from "@heroui/react";
 import NavBar from "../../conponents/nav";
 import "./profile.css"
 import "../../globalCss/page.css"
-const Profile = () => {
+import { useNavigate, Navigate } from "react-router-dom";
+import { useUserContext } from "../../context/userContext";
+import { useEffect } from "react";
 
+const Profile = () => {
+    const { isLogin, loading } = useUserContext();
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    if (!isLogin) {
+        return <Navigate to="/login" replace />;
+    }
     return (
         <div className="outer_container bg-mist-300">
             <div className="content_container bg-blue-100">

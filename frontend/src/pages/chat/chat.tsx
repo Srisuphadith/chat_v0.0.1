@@ -2,7 +2,18 @@ import { Card } from "@heroui/react";
 import NavBar from "../../conponents/nav";
 import "./chat.css"
 import "../../globalCss/page.css"
+import { useUserContext } from "../../context/userContext";
+import { useNavigate, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+
 const Chat = () => {
+    const { isLogin, loading } = useUserContext();
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    if (!isLogin) {
+        return <Navigate to="/login" replace />;
+    }
     return (
         <div className="outer_container bg-mist-300">
             <div className="content_container bg-blue-100">
