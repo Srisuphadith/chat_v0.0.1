@@ -1,5 +1,5 @@
 // import { CircleDollar } from "@gravity-ui/icons";
-import { Card, Button } from "@heroui/react";
+import { Card, Button, toast } from "@heroui/react";
 import { useNavigate } from "react-router-dom";
 import { Input, Label, Link } from "@heroui/react";
 import "./login.css"
@@ -12,6 +12,9 @@ const Login = () => {
     const [password, SetPassword] = useState<string>("");
     const navigate = useNavigate();
     const handleLogin = async () => {
+        if(username == "" || password == ""){
+            toast.warning("username or password is empty")
+        }
         try {
             const res = await fetch(`${API_URL}/auth/login`, {
                 method: "POST",
@@ -30,6 +33,7 @@ const Login = () => {
                 navigate('/chat')
             } else {
                 console.log(data.detail)
+                toast.danger('login failed')
             }
 
         } catch (err) {
