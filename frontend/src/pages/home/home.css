@@ -1,0 +1,24 @@
+.parent_container{
+    width: 500px;
+    height: 100vh;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button_container{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    gap: 20px;
+}
+
+
+@media (max-width: 768px) {
+  .parent_container {
+    width: 100%;
+  }
+}

@@ -1,21 +1,38 @@
 // import { CircleDollar } from "@gravity-ui/icons";
-import { Card, Button } from "@heroui/react";
+import { Card, Button,Label,Input,Link } from "@heroui/react";
 import { useNavigate } from "react-router-dom";
+import "./register.css"
 const Register = () => {
     const navigate = useNavigate();
     return (
-        <div style={{
-            width: "100%",
-            height: "100vh", padding: "20px", display: "flex", alignItems: "center", justifyContent: "center"
-        }}>
-            <Card className="w-[100%]">
+        <div className="parent_container">
+            <Card className="w-[100%] bg-mist-200">
                 <Card.Header>
-                    <Card.Title>Register</Card.Title>
-                    <Card.Description>
-                    </Card.Description>
+                    <h1 style={{color:"black"}}>Register</h1>
+                    
                 </Card.Header>
                 <Card.Footer>
-                    <div style={{ display: "flex", flexWrap: "wrap", width: "100%", height: "100%", gap: "20px", alignContent: "flex-end" }}>
+                    <div className="button_container">
+
+
+                        <div className="flex w-[100%] flex-col gap-4">
+                            <div className="flex flex-col gap-1 items-start">
+                                <Label htmlFor="input-type-username">Username</Label>
+                                <Input className="w-[100%]" id="input-type-username" placeholder="username" type="text" />
+                            </div>
+                            <div className="flex flex-col gap-1 items-start">
+                                <Label htmlFor="input-type-password">Password</Label>
+                                <Input className="w-[100%]" id="input-type-password" placeholder="••••••••" type="password" />
+                            </div>
+                            <div className="flex flex-col gap-1 items-start">
+                                <Label htmlFor="input-type-password">Confirm Password</Label>
+                                <Input className="w-[100%]" id="input-type-password" placeholder="••••••••" type="password" />
+                            </div>
+                            <Link onClick={()=>{navigate('/login')}}>Login<Link.Icon /></Link>
+                            <Button className="w-[100%]">Register</Button>
+
+                        </div>
+
 
                     </div>
                 </Card.Footer>
