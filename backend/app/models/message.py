@@ -6,6 +6,7 @@ from sqlalchemy import (
     ForeignKey,
     Text,
     TIMESTAMP,
+    text,
 )
 from sqlalchemy.orm import (
     Mapped,
@@ -43,6 +44,7 @@ class Message(Base):
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP,
         nullable=False,
+        server_default=text("CURRENT_TIMESTAMP"),
     )
 
     updated_at: Mapped[Optional[datetime]] = mapped_column(
