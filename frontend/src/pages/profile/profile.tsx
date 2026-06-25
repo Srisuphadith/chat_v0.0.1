@@ -9,7 +9,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 const Profile = () => {
     const navigate = useNavigate();
-    const { isLogin, loading,getAuth } = useUserContext();
+    const { isLogin, loading,getAuth,userData } = useUserContext();
     if (loading) {
         return <div>Loading...</div>;
     }
@@ -49,7 +49,7 @@ const Profile = () => {
             <div className="content_container bg-blue-100">
                 <div className="profile_head bg-blue-500"><h1>Profile</h1></div>
                 <Card className="w-[100%] h-[60%]">
-                    profile
+                    {userData?.username}
                 </Card>
                 <Button variant="danger" className="logout-butt w-[100%] h-[10%]"
                     onClick={() => { handleLogout() }}>Logout</Button>
