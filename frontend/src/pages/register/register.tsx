@@ -1,5 +1,5 @@
 // import { CircleDollar } from "@gravity-ui/icons";
-import { Card, Button, Label, Input, Link } from "@heroui/react";
+import { Card, Button, Label, Input, Link, toast } from "@heroui/react";
 import { useNavigate } from "react-router-dom";
 import { useUserContext } from "../../context/userContext";
 import "./register.css"
@@ -15,10 +15,12 @@ const Register = () => {
 
     const handleRegister = async () => {
         if (username === "" || email === "") {
+            toast.warning("username or email empty")
             console.log("username empty")
             return
         }
         if (password !== passwordVerify) {
+            toast.warning("password not verify")
             console.log("password not verify")
             return
         }
@@ -42,6 +44,7 @@ const Register = () => {
                 console.log('login success')
                 navigate('/chat')
             } else {
+                toast.danger("can't register now")
                 console.log(data.detail)
             }
         } catch (err) {
