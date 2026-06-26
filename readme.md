@@ -6,7 +6,7 @@
     - use ct in proxmox to deploy dev server
     - use nginx in ct to protect backend by reverse proxy
     - use 3bbddns to forwardport nginx
-    - use 1 day to complete this
+    - use 1-2 day to complete this
 - database structure
 <img src="./img/chat_V0.0.1.png">
 
